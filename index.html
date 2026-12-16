@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#061e60">
+  <meta name="description" content="Giúp Cáo Nhỏ chạy trốn quái cầu tuyết, vượt rừng thông và nhặt sao trong đêm Giáng sinh. Trò chơi miễn phí trên điện thoại và máy tính.">
+  <title>Cáo Nhỏ Đêm Noel</title>
+  <link rel="icon" href="art/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="cup" viewBox="0 0 32 32">
+      <path d="M9 6H3q0 11 10 11m10-11h6q0 11-10 11M16 17v9" stroke="#ffb116" stroke-width="3.4" fill="none"/>
+      <path d="M7 3h18c0 11-2 18-9 18S7 14 7 3M8 29l2-4h12l2 4" fill="#ffcf23"/>
+      <path d="M9 5q0 11 5 13M9 4h14M11 26h7" fill="none" stroke="#fff4a1" stroke-width="2"/>
+      <path d="M16 6l1.7 3.2 3.5.6-2.6 2.5.6 3.5-3.2-1.7-3.2 1.7.6-3.5-2.6-2.5 3.5-.6Z" fill="#fc900d"/>
+    </symbol>
+    <symbol id="speaker" viewBox="0 0 24 24">
+      <path d="M4 8h3l5-4q2-1.4 2 1v14q0 2.4-2 1l-5-4H4q-2 0-2-2v-4q0-2 2-2"/>
+      <g fill="none" stroke="currentColor" stroke-width="2.3">
+        <path d="M17 8.6q3 3.4 0 6.8M20 5.6q5 6.4 0 12.8"/>
+      </g>
+    </symbol>
+    <symbol id="muted" viewBox="0 0 24 24">
+      <path d="M4 8h3l5-4q2-1.4 2 1v14q0 2.4-2 1l-5-4H4q-2 0-2-2v-4q0-2 2-2"/>
+      <path d="m17 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" fill="none" stroke="currentColor" stroke-width="3"/>
+    </symbol>
+    <symbol id="contract" viewBox="0 0 24 24">
+      <path d="M4 9h5V4m6 0v5h5M4 15h5v5m0-5m6 5v-5h5" fill="none" stroke="currentColor" stroke-width="3"/>
+    </symbol>
+    <symbol id="triangle" viewBox="0 0 24 24">
+      <path d="M4 4Q4 .6 7 2l14 8q2.8 2 0 4L7 22q-3 1.4-3-2Z"/>
+    </symbol>
+    <symbol id="pauseIcon" viewBox="0 0 24 24">
+      <rect x="5" y="3" width="5" height="18" rx="2"/><rect x="14" y="3" width="5" height="18" rx="2"/>
+    </symbol>
+    <symbol id="closeIcon" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" stroke="currentColor" stroke-width="3.3"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.2" fill="none"/>
+      <path d="M9 9c.5-4.6 8-3.3 6 1-1 1.8-3 1.4-3 4" stroke="currentColor" stroke-width="2.5" fill="none"/>
+      <circle cx="12" cy="17.3" r="1.4"/>
+    </symbol>
+    <symbol id="up" viewBox="0 0 24 24">
+      <path d="M12 20V4m-8 8 8-8 8 8" stroke-width="4" fill="none" stroke="currentColor" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <main id="stage">
+    <picture id="cover">
+      <source media="(max-aspect-ratio: 1/1)" srcset="art/night-tall.webp">
+      <img src="art/night.webp" alt="" fetchpriority="high">
+    </picture>
+    <canvas id="scene" aria-label="Đường chạy trên tuyết"></canvas>
+    <header>
+      <div class="glass record" id="record">
+        <svg><use href="#cup"/></svg><span>Kỷ lục</span><strong id="best">0 m</strong>
+      </div>
+      <div id="hud" hidden>
+        <div class="glass meter"><strong id="distance">0 m</strong>
+          <span id="lives" role="img" aria-label="3 tim"><i>♥</i><i>♥</i><i>♥</i></span>
+        </div>
+        <div class="glass meter"><img src="art/icon.png" alt="Sao"><strong id="stars">0</strong></div>
+      </div>
+      <div class="buttons">
+        <button class="glass round" id="sound" aria-label="Tắt âm thanh"><svg><use href="#speaker"/></svg></button>
+        <button class="glass round" id="screen" aria-label="Toàn màn hình" hidden><svg><use href="#expand"/></svg></button>
+        <button class="glass round" id="pause" aria-label="Tạm dừng" hidden><svg><use href="#pauseIcon"/></svg></button>
+      </div>
+    </header>
+    <section id="menu">
+      <h1><img src="art/logo.svg" alt="Cáo Nhỏ Đêm Noel"></h1>
+      <button id="play" class="primary"><svg><use href="#triangle"/></svg>Chơi ngay</button>
+      <button id="help"><svg><use href="#question"/></svg>Cách chơi</button>
+    </section>
+    <div id="controls" hidden>
+      <button class="glass round" id="slide" aria-label="Trượt"><svg><use href="#up"/></svg></button>
+      <button class="glass round" id="jump" aria-label="Nhảy"><svg><use href="#up"/></svg></button>
+      <div class="keys"><kbd>↑</kbd> Nhảy <kbd>↓</kbd> Trượt <kbd>P</kbd> Tạm dừng</div>
+    </div>
+    <dialog id="panel" aria-labelledby="heading">
+      <button id="close" aria-label="Đóng"><svg><use href="#closeIcon"/></svg></button>
+      <h2 id="heading"></h2>
+      <section id="rules">
+        <p>Giúp Cáo Nhỏ thoát khỏi quái cầu tuyết. Va chạm làm mất một tim. Hết tim là bị bắt!</p>
+        <p><b>Nhảy</b> qua gốc cây và băng bằng phím mũi tên lên, phím cách hoặc chạm màn hình.</p>
+        <p><b>Trượt</b> dưới cành thông bằng phím mũi tên xuống hoặc vuốt xuống.</p>
+        <p><img src="art/icon.png" alt="">Nhặt đủ <b>15 sao</b> để hồi một tim, tối đa 3 tim.</p>
+      </section>
+      <section id="results" hidden>
+        <p id="summary"></p>
+        <p class="score"><span id="total"></span><img src="art/icon.png" alt="Sao"><span id="count"></span></p>
+        <p id="high"></p>
+      </section>
+      <button class="primary" id="action"><svg><use href="#triangle"/></svg><span></span></button>
+      <button id="home">Về trang chủ</button>
+    </dialog>
+  </main>
+</body>
+</html>
